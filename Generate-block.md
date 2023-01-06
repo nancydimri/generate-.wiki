@@ -2,9 +2,11 @@
 * This block is used for parallel execution.  
 * Uses when the same operation or module instance is repeated multiple times.  
 **Syntax**  
-generate    
+```  
+generate  
+genvar gv;    
 endgenerate     
-
+```
 * Inside block, can have module instance, user-defined primitives, continuous assignment, initial and always blocks.  
 ## genvar  
 Genvar is the loop variable that can be declared inside or outside the generate block.  
@@ -48,6 +50,11 @@ end
 endmodule  
   ```          
 
+**Output Snap**  
+
+<img width="793" alt="gen" src="https://user-images.githubusercontent.com/110443268/210970942-1bb400af-a82a-48a5-ba96-39c56873a89c.png">
+                      
+                                fig - Output for generate block
    
 
   
