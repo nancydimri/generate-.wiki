@@ -55,7 +55,12 @@ endmodule
 <img width="793" alt="gen" src="https://user-images.githubusercontent.com/110443268/210970942-1bb400af-a82a-48a5-ba96-39c56873a89c.png">
                       
                                 fig - Output for generate block
+
+
    
+**Inter and intra Assignment delay **  
+
+An inter-assignment delay statement has a delay value on the
 
   
  
