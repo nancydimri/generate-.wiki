@@ -583,4 +583,133 @@ Now include your sequence file in the test_package (add_ben_tests_pkg.sv which i
 [lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/add_ben_tests_pkg.sv)     
 
 
+# 10. `ifndef and endif how it will work: 
+
+` ifndef `is a macro which compiles during pre-comiplation phase, this is similar to (if!)`if NOT` condition if a particular macro is not defined then  `if NOT` condition becomes true and executes the statements below it. The meaning of `ifndef` is that, if a particular macro is defined earlier consider that for compiling and it also tells the simulator not to compile the same macro again, incase if it is not defined then the codes below this macros are defined and compiled.
+
+* Example1: An example which uses `ifndef` macro to compile the set of statements (Different macros name given to different files).
+             
+     ``` 
+
+   `include "class1.sv"       
+   `include "class2.sv"  
+
+   module display;
+   extended_class_1 ex1_h;
+   extended_class_2 ex2_h;
+   initial begin
+    ex1_h=new();
+    ex2_h=new();
+    ex1_h.display();
+    ex2_h.display();
+    end
+    endmodule  
+
+First file having macro name as MY_CLASS.  
+
+      `ifndef MY_CLASS
+      `define MY_CLASS
+
+         class my_class;
+
+          function void display();
+             $display("Display from class");
+          endfunction
+
+        endclass
+
+        class extended_class_1 extends my_class;
+
+        function void display();
+         $display("------------------------------");
+         $display("Display from extended_class_1");
+        endfunction
+        endclass
+     `endif  
+
+Another file having macros with different name and here in our file it is MY_CLASS2.
+
+        `ifndef MY_CLASS_2
+        `define MY_CLASS_2
+
+        `include "class1.sv"
+
+        class extended_class_2 extends my_class;
+
+            function void display();
+               $display("-------------------------------");
+                $display("Display from extended_class_2");
+               $display("-------------------------------");
+           endfunction
+        endclass
+          `endif
+
+**OUTPUT:**  
+
+![ifndef](https://user-images.githubusercontent.com/113417083/211516445-ba8a246c-5879-44a9-9d98-20f3785061b1.png)
+
+     Figure 2: Simulates without any error, as the macros name were diffrent.  
+
+**Example2:** Macros with same name does'nt compile both the files.  
+
+
+   `include "class1.sv"       
+   `include "class2.sv"  
+
+   module display;
+   extended_class_1 ex1_h;
+   extended_class_2 ex2_h;
+   initial begin
+    ex1_h=new();
+    ex2_h=new();
+    ex1_h.display();
+    ex2_h.display();
+    end
+    endmodule  
+
+First file having macro name as MY_CLASS.  
+
+      `ifndef MY_CLASS
+      `define MY_CLASS
+
+         class my_class;
+
+          function void display();
+             $display("Display from class");
+          endfunction
+
+        endclass
+
+        class extended_class_1 extends my_class;
+
+        function void display();
+         $display("------------------------------");
+         $display("Display from extended_class_1");
+        endfunction
+        endclass
+     `endif  
+
+Another file having macros with the same name and since this has already been compiled 
+
+        `ifndef MY_CLASS
+        `define MY_CLASS
+
+        `include "class1.sv"
+
+        class extended_class_2 extends my_class;
+
+            function void display();
+               $display("-------------------------------");
+                $display("Display from extended_class_2");
+               $display("-------------------------------");
+           endfunction
+         endclass
+         `endif  
+
+
+**OUTPUT:**
+Error during compilation as two files have the same macro names. 
+
+![ifndef1](https://user-images.githubusercontent.com/113417083/211523648-2bf82bfb-a5ab-462e-9546-02a3c27675d8.png)
+
  
