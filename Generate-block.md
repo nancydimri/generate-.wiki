@@ -261,6 +261,9 @@ Example:
 
                          Figure 3: output in table format
 
+
+***
+
   
 # 7. UVM Deadlock Method:
 
@@ -271,6 +274,9 @@ Generally, a sequence that is in the test, transmits the transactions to the seq
 In the above diagram, seqr1 is created when the object is created, but when the object is again created then new seqr2 is created which is pointing to another driver, so the previous driver is still waiting for sequencer 1 which causes UVM DEADLOCK.   
 To prevent this we have to make sure that object is created only once for the same sequence so that another sequencer and driver are not created thereby waiting does not takes place thereby avoiding UVM DEADLOCK 
 
+
+
+***
 
 # 8. UVM raise objections and drop objections using the set drain method and phase_ready_to_end methods 
 
