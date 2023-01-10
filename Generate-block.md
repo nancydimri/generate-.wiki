@@ -583,9 +583,12 @@ Now include your sequence file in the test_package (add_ben_tests_pkg.sv which i
 [lab link](https://github.com/muneeb-mbytes/UVMF/blob/main/UVM_Framework/UVMF_2022.3/adder_yaml/newtest/project_benches/add_ben/tb/tests/add_ben_tests_pkg.sv)     
 
 
+***
+
+
 # 10. `ifndef and endif how it will work: 
 
-` ifndef `is a macro which compiles during pre-comiplation phase, this is similar to (if!)`if NOT` condition if a particular macro is not defined then  `if NOT` condition becomes true and executes the statements below it. The meaning of `ifndef` is that, if a particular macro is defined earlier consider that for compiling and it also tells the simulator not to compile the same macro again, incase if it is not defined then the codes below this macros are defined and compiled.
+` ifndef `is a macro which compiles during the pre-compilation phase, this is similar to (if!)`if NOT` condition if a particular macro is not defined then  `if NOT` condition becomes true and executes the statements below it. The meaning of `ifndef` is that if a particular macro is defined earlier consider that for compiling and it also tells the simulator not to compile the same macro again, in case if it is not defined then the codes below this macro are defined and compiled.
 
 * Example1: An example which uses `ifndef` macro to compile the set of statements (Different macros name given to different files).
              
